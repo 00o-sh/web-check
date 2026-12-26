@@ -1,6 +1,6 @@
 import url from 'url';
-import traceroute from 'traceroute';
 import middleware from './_common/middleware.js';
+import { trace } from './_common/traceroute.js';
 
 const traceRouteHandler = async (urlString, context) => {
   // Parse the URL and get the hostname
@@ -11,16 +11,7 @@ const traceRouteHandler = async (urlString, context) => {
     throw new Error('Invalid URL provided');
   }
 
-  // Traceroute with callback
-  const result = await new Promise((resolve, reject) => {
-    traceroute.trace(host, (err, hops) => {
-      if (err || !hops) {
-        reject(err || new Error('No hops found'));
-      } else {
-        resolve(hops);
-      }
-    });
-  });
+  const result = await trace(host);
 
   return {
     message: "Traceroute completed!",
