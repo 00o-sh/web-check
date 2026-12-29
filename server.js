@@ -46,7 +46,7 @@ const makeLimiterResponseMsg = (retryAfter) => {
 // Create rate limiters for each time frame
 const limiters = limits.map(limit => rateLimit({
   windowMs: limit.timeFrame * 1000,
-  max: limit.max,
+  limit: limit.max,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: makeLimiterResponseMsg(limit.messageTime) }

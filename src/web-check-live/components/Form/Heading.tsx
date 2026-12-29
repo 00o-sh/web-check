@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import styled from '@emotion/styled';
 import colors from 'web-check-live/styles/colors';
 import { TextSizes } from 'web-check-live/styles/typography';

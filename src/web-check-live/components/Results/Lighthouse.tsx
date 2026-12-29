@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { Card } from 'web-check-live/components/Form/Card';
 import { ExpandableRow } from 'web-check-live/components/Form/Row';
 

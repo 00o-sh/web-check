@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import styled from '@emotion/styled';
 import Button from 'web-check-live/components/Form/Button';
 import colors from 'web-check-live/styles/colors';

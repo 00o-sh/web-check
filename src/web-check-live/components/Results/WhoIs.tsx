@@ -1,4 +1,4 @@
-
+import type { JSX } from 'react';
 import styled from '@emotion/styled';
 import type { Whois } from 'web-check-live/utils/result-processor';
 import colors from 'web-check-live/styles/colors';

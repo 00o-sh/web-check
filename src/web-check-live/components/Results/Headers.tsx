@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { Card } from 'web-check-live/components/Form/Card';
 import Row from 'web-check-live/components/Form/Row';
 import type { ReactNode } from 'react';

@@ -1,18 +1,17 @@
 import axios from 'axios';
-import cheerio from 'cheerio';
 import urlLib from 'url';
 import middleware from './_common/middleware.js';
+import { parseHtml } from './_common/html.js';
 
 const linkedPagesHandler = async (url) => {
   const response = await axios.get(url);
   const html = response.data;
-  const $ = cheerio.load(html);
+  const page = parseHtml(html);
   const internalLinksMap = new Map();
   const externalLinksMap = new Map();
 
   // Get all links on the page
-  $('a[href]').each((i, link) => {
-    const href = $(link).attr('href');
+  page.attrs('a[href]', 'href').forEach((href) => {
     const absoluteUrl = urlLib.resolve(url, href);
     
     // Check if absolute / relative, append to appropriate map or increment occurrence count

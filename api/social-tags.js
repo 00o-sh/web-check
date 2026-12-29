@@ -1,6 +1,6 @@
 import axios from 'axios';
-import cheerio from 'cheerio';
 import middleware from './_common/middleware.js';
+import { parseHtml } from './_common/html.js';
 
 const socialTagsHandler = async (url) => {
   
@@ -12,40 +12,40 @@ const socialTagsHandler = async (url) => {
   try {
     const response = await axios.get(url);
     const html = response.data;
-    const $ = cheerio.load(html);
+    const page = parseHtml(html);
     
     const metadata = {
       // Basic meta tags
-      title: $('head title').text(),
-      description: $('meta[name="description"]').attr('content'),
-      keywords: $('meta[name="keywords"]').attr('content'),
-      canonicalUrl: $('link[rel="canonical"]').attr('href'),
+      title: page.text('head title'),
+      description: page.attr('meta[name="description"]', 'content'),
+      keywords: page.attr('meta[name="keywords"]', 'content'),
+      canonicalUrl: page.attr('link[rel="canonical"]', 'href'),
 
       // OpenGraph Protocol
-      ogTitle: $('meta[property="og:title"]').attr('content'),
-      ogType: $('meta[property="og:type"]').attr('content'),
-      ogImage: $('meta[property="og:image"]').attr('content'),
-      ogUrl: $('meta[property="og:url"]').attr('content'),
-      ogDescription: $('meta[property="og:description"]').attr('content'),
-      ogSiteName: $('meta[property="og:site_name"]').attr('content'),
+      ogTitle: page.attr('meta[property="og:title"]', 'content'),
+      ogType: page.attr('meta[property="og:type"]', 'content'),
+      ogImage: page.attr('meta[property="og:image"]', 'content'),
+      ogUrl: page.attr('meta[property="og:url"]', 'content'),
+      ogDescription: page.attr('meta[property="og:description"]', 'content'),
+      ogSiteName: page.attr('meta[property="og:site_name"]', 'content'),
       
       // Twitter Cards
-      twitterCard: $('meta[name="twitter:card"]').attr('content'),
-      twitterSite: $('meta[name="twitter:site"]').attr('content'),
-      twitterCreator: $('meta[name="twitter:creator"]').attr('content'),
-      twitterTitle: $('meta[name="twitter:title"]').attr('content'),
-      twitterDescription: $('meta[name="twitter:description"]').attr('content'),
-      twitterImage: $('meta[name="twitter:image"]').attr('content'),
+      twitterCard: page.attr('meta[name="twitter:card"]', 'content'),
+      twitterSite: page.attr('meta[name="twitter:site"]', 'content'),
+      twitterCreator: page.attr('meta[name="twitter:creator"]', 'content'),
+      twitterTitle: page.attr('meta[name="twitter:title"]', 'content'),
+      twitterDescription: page.attr('meta[name="twitter:description"]', 'content'),
+      twitterImage: page.attr('meta[name="twitter:image"]', 'content'),
 
       // Misc
-      themeColor: $('meta[name="theme-color"]').attr('content'),
-      robots: $('meta[name="robots"]').attr('content'),
-      googlebot: $('meta[name="googlebot"]').attr('content'),
-      generator: $('meta[name="generator"]').attr('content'),
-      viewport: $('meta[name="viewport"]').attr('content'),
-      author: $('meta[name="author"]').attr('content'),
-      publisher: $('link[rel="publisher"]').attr('href'),
-      favicon: $('link[rel="icon"]').attr('href')
+      themeColor: page.attr('meta[name="theme-color"]', 'content'),
+      robots: page.attr('meta[name="robots"]', 'content'),
+      googlebot: page.attr('meta[name="googlebot"]', 'content'),
+      generator: page.attr('meta[name="generator"]', 'content'),
+      viewport: page.attr('meta[name="viewport"]', 'content'),
+      author: page.attr('meta[name="author"]', 'content'),
+      publisher: page.attr('link[rel="publisher"]', 'href'),
+      favicon: page.attr('link[rel="icon"]', 'href')
     };
 
     if (Object.keys(metadata).length === 0) {

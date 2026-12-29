@@ -13,6 +13,9 @@ const GlobalStyles = () => (
       font-family: PTMono;
       color: #fff;
     }
+    .Toastify {
+      --toastify-font-family: PTMono;
+    }
     #fancy-background p span {
       color: transparent;
     }
