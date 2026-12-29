@@ -4,11 +4,11 @@ import { selectAll, selectOne } from 'css-select';
 import { getAttributeValue, textContent } from 'domutils';
 
 /**
- * Parses a HTML page the way a browser would (without running scripts),
+ * Parses a HTML page the way a browser would (no scripts run, and noscript content is ignored),
  * and returns helpers to look things up in it with CSS selectors
  */
 export const parseHtml = (html) => {
-  const document = parse(String(html), { treeAdapter: adapter, scriptingEnabled: false });
+  const document = parse(String(html), { treeAdapter: adapter, scriptingEnabled: true });
   return {
     // The value of an attribute, for every matching element
     attrs: (selector, name) => selectAll(selector, document)

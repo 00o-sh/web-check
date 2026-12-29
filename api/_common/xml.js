@@ -18,6 +18,7 @@ export const parseXml = (xml, { explicitArray = true } = {}) => {
     ignoreDeclaration: true,
     parseTagValue: false,
     trimValues: false,
+    htmlEntities: true,
     // Drop the whitespace between elements
     tagValueProcessor: (_name, value) => (value.trim() ? value : ''),
     parseAttributeValue: false,
