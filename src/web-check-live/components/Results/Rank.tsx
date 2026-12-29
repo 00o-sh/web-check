@@ -1,4 +1,4 @@
-
+import type { JSX } from 'react';
 import { AreaChart, Area, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
 import colors from 'web-check-live/styles/colors';
 import { Card } from 'web-check-live/components/Form/Card';
@@ -50,7 +50,7 @@ function Chart(chartData: { date: string; uv: number; }[], data: any) {
       </defs>
       <CartesianGrid strokeDasharray="4" strokeWidth={0.25} verticalPoints={[50, 100, 150, 200, 250, 300, 350]} horizontalPoints={[25, 50, 75]} />
       <Tooltip contentStyle={{ background: colors.background, color: colors.textColor, borderRadius: 4 }}
-        labelFormatter={(value) => ['Date : ', data[value].date]} />
+        labelFormatter={(value) => ['Date : ', data[Number(value)].date]} />
       <Area type="monotone" dataKey="uv" stroke="#9fef00" fillOpacity={1} name="Rank" fill={`${colors.backgroundDarker}a1`} />
     </AreaChart>
   </ResponsiveContainer>;

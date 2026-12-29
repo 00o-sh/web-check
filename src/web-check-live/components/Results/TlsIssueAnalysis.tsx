@@ -1,4 +1,4 @@
-
+import type { JSX } from 'react';
 import { useState, useEffect } from 'react';
 import styled from '@emotion/styled';
 import colors from 'web-check-live/styles/colors';

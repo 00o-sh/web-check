@@ -1,4 +1,4 @@
-
+import type { JSX } from 'react';
 import { Card } from 'web-check-live/components/Form/Card';
 import Row, { Details } from 'web-check-live/components/Form/Row';
 import colors from 'web-check-live/styles/colors';

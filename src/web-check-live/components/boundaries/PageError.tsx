@@ -7,7 +7,7 @@ import Footer from 'web-check-live/components/misc/Footer';
 import Nav from 'web-check-live/components/Form/Nav';
 import Button from 'web-check-live/components/Form/Button';
 import { StyledCard } from 'web-check-live/components/Form/Card';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 interface ErrorBoundaryState {
   hasError: boolean;

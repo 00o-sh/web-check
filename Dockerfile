@@ -1,8 +1,8 @@
 # Specify the Node.js version to use
-ARG NODE_VERSION=22
+ARG NODE_VERSION=26
 
-# Specify the Debian version to use, the default is "bullseye"
-ARG DEBIAN_VERSION=bullseye
+# Specify the Debian version to use, the default is "trixie"
+ARG DEBIAN_VERSION=trixie
 
 # Use Node.js Docker image as the base image, with specific Node and Debian versions
 FROM node:${NODE_VERSION}-${DEBIAN_VERSION} AS build
@@ -10,14 +10,13 @@ FROM node:${NODE_VERSION}-${DEBIAN_VERSION} AS build
 # Set the container's default shell to Bash and enable some options
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 
-# Install Chromium browser and Download and verify Google Chrome’s signing key
-RUN apt-get update -qq --fix-missing && \
-    apt-get -qqy install --allow-unauthenticated gnupg wget && \
-    wget --quiet --output-document=- https://dl-ssl.google.com/linux/linux_signing_key.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/google-archive.gpg && \
-    echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list && \
-    apt-get update -qq && \
-    apt-get -qqy --no-install-recommends install chromium traceroute python make g++ && \
-    rm -rf /var/lib/apt/lists/* 
+# Install Chromium, traceroute, and what is needed to compile native packages
+RUN apt-get update -qq && \
+    apt-get -qqy --no-install-recommends install chromium traceroute python3 make g++ && \
+    rm -rf /var/lib/apt/lists/*
+
+# The Node.js image no longer comes with Yarn
+RUN npm install --global yarn@1.22.22
 
 # Run the Chromium browser's version command and redirect its output to the /etc/chromium-version file
 RUN /usr/bin/chromium --no-sandbox --version > /etc/chromium-version
@@ -29,8 +28,7 @@ WORKDIR /app
 COPY package.json yarn.lock ./
 
 # Run yarn install to install dependencies and clear yarn cache
-RUN apt-get update && \
-    yarn install --frozen-lockfile --network-timeout 100000 && \
+RUN yarn install --frozen-lockfile --network-timeout 100000 && \
     rm -rf /app/node_modules/.cache
 
 # Copy all files to working directory
@@ -47,7 +45,8 @@ WORKDIR /app
 COPY package.json yarn.lock ./
 COPY --from=build /app .
 
-RUN apt-get update && \
+RUN npm install --global yarn@1.22.22 && \
+    apt-get update && \
     apt-get install -y --no-install-recommends chromium traceroute && \
     chmod 755 /usr/bin/chromium && \
     rm -rf /var/lib/apt/lists/* /app/node_modules/.cache

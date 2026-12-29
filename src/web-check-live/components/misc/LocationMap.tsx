@@ -3,6 +3,7 @@ import {
   Geographies,
   Geography,
   Annotation,
+  type GeographiesProps,
 } from 'react-simple-maps';
 
 import colors from 'web-check-live/styles/colors';
@@ -27,7 +28,7 @@ const MapChart = (location: Props) => {
       }}
     >
       <Geographies
-        geography={MapFeatures}
+        geography={MapFeatures as unknown as GeographiesProps['geography']}
         fill={colors.backgroundDarker}
         stroke={colors.primary}
         strokeWidth={0.5}

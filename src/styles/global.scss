@@ -1,7 +1,7 @@
 /* Global Stylesheet */
-@import './colors.scss';
-@import './media-queries.scss';
-@import './typography.scss';
+@use './colors.scss';
+@forward './media-queries.scss';
+@use './typography.scss';
 
 /* CSS Reset - Normalize dimensions and spacing across browsers */
 *,

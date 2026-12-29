@@ -1,6 +1,9 @@
 import puppeteer from 'puppeteer-core';
-import chromium from 'chrome-aws-lambda';
+import sparticuz from '@sparticuz/chromium';
 import middleware from './_common/middleware.js';
+
+// Netlify's bundler wraps the default export once more when it converts the import to require()
+const chromium = sparticuz.default || sparticuz;
 
 const screenshotHandler = async (targetUrl) => {
 
@@ -23,9 +26,9 @@ const screenshotHandler = async (targetUrl) => {
       browser = await puppeteer.launch({
       args: [...chromium.args, '--no-sandbox'], // Add --no-sandbox flag
       defaultViewport: { width: 800, height: 600 },
-      executablePath: process.env.CHROME_PATH || await chromium.executablePath,
-      headless: chromium.headless,
-      ignoreHTTPSErrors: true,
+      executablePath: process.env.CHROME_PATH || await chromium.executablePath(),
+      headless: 'shell',
+      acceptInsecureCerts: true,
       ignoreDefaultArgs: ['--disable-extensions'],
     });
 
@@ -47,7 +50,7 @@ const screenshotHandler = async (targetUrl) => {
     });
 
     const screenshotBuffer = await page.screenshot();
-    const base64Screenshot = screenshotBuffer.toString('base64');
+    const base64Screenshot = Buffer.from(screenshotBuffer).toString('base64');
 
     return { image: base64Screenshot };
 

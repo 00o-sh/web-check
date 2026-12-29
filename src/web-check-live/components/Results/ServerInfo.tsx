@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import type { ServerInfo } from 'web-check-live/utils/result-processor';
 import { Card } from 'web-check-live/components/Form/Card';
 import Row from 'web-check-live/components/Form/Row';

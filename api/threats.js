@@ -1,6 +1,6 @@
 import axios from 'axios';
-import xml2js from 'xml2js';
 import middleware from './_common/middleware.js';
+import { parseXml } from './_common/xml.js';
 
 const getGoogleSafeBrowsingResult = async (url) => {
   try {
@@ -58,7 +58,7 @@ const getPhishTankResult = async (url) => {
       'User-Agent': 'phishtank/web-check',
     };
     const response = await axios.post(endpoint, null, { headers, timeout: 3000 });
-    const parsed = await xml2js.parseStringPromise(response.data, { explicitArray: false });
+    const parsed = parseXml(response.data, { explicitArray: false });
     return parsed.response.results;
   } catch (error) {
     return { error: `Request to PhishTank failed: ${error.message}` };

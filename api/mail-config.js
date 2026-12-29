@@ -1,12 +1,11 @@
 import dns from 'dns';
-import URL from 'url-parse';
 import middleware from './_common/middleware.js';
 
 // TODO: Fix.
 
 const mailConfigHandler = async (url, event, context) => {
   try {
-    const domain = new URL(url).hostname || new URL(url).pathname;
+    const domain = new URL(url).hostname;
 
     // Get MX records
     const mxRecords = await dns.resolveMx(domain);

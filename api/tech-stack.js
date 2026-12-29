@@ -1,3 +1,5 @@
+// Wappalyzer loads Puppeteer with require(), which fails if another endpoint is importing it at that moment
+import 'puppeteer';
 import Wappalyzer from 'wappalyzer';
 import middleware from './_common/middleware.js';
 

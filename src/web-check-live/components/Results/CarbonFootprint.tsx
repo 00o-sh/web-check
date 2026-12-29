@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Card } from 'web-check-live/components/Form/Card';

@@ -1,18 +1,13 @@
-import got from 'got';
+import axios from 'axios';
 import middleware from './_common/middleware.js';
 
 const redirectsHandler = async (url) => {
   const redirects = [url];
   try {
-    await got(url, {
-      followRedirect: true,
+    await axios.get(url, {
       maxRedirects: 12,
-      hooks: {
-        beforeRedirect: [
-          (options, response) => {
-            redirects.push(response.headers.location);
-          },
-        ],
+      beforeRedirect: (options, response) => {
+        redirects.push(response.headers.location);
       },
     });
 

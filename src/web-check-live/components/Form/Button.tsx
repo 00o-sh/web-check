@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { type ReactNode, type MouseEventHandler } from 'react';
 
 import styled from '@emotion/styled';

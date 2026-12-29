@@ -1,4 +1,4 @@
-
+import type { JSX } from 'react';
 import styled from '@emotion/styled';
 import type { ServerLocation } from 'web-check-live/utils/result-processor';
 import { Card } from 'web-check-live/components/Form/Card';

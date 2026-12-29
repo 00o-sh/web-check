@@ -1,5 +1,6 @@
+import type { JSX } from 'react';
 import styled from '@emotion/styled';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import colors from 'web-check-live/styles/colors';
 
 const StyledFooter = styled.footer`

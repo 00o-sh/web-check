@@ -1,5 +1,5 @@
 import net from 'net';
-import psl from 'psl';
+import { getDomain } from 'tldts';
 import axios from 'axios';
 import middleware from './_common/middleware.js';
 
@@ -11,8 +11,7 @@ const getBaseDomain = (url) => {
       protocol = 'https://';
   }
   let noProtocolUrl = url.replace(protocol, '');
-  const parsed = psl.parse(noProtocolUrl);
-  return protocol + parsed.domain;
+  return protocol + getDomain(noProtocolUrl, { allowPrivateDomains: true });
 };
 
 const parseWhoisData = (data) => {

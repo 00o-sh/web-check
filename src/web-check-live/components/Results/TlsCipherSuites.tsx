@@ -1,4 +1,4 @@
-
+import type { JSX } from 'react';
 import { useState, useEffect } from 'react';
 import { Card } from 'web-check-live/components/Form/Card';
 import Button from 'web-check-live/components/Form/Button';

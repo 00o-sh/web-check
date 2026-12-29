@@ -1,6 +1,6 @@
 import axios from 'axios';
-import xml2js from 'xml2js';
 import middleware from './_common/middleware.js';
+import { parseXml } from './_common/xml.js';
 
 const sitemapHandler = async (url) => {
   let sitemapUrl = `${url}/sitemap.xml`;
@@ -35,10 +35,7 @@ const sitemapHandler = async (url) => {
       }
     }
 
-    const parser = new xml2js.Parser();
-    const sitemap = await parser.parseStringPromise(sitemapRes.data);
-
-    return sitemap;
+    return parseXml(sitemapRes.data);
   } catch (error) {
     if (error.code === 'ECONNABORTED') {
       return { error: `Request timed-out after ${hardTimeOut}ms` };
