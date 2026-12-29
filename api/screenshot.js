@@ -1,6 +1,9 @@
 import puppeteer from 'puppeteer-core';
-import chromium from '@sparticuz/chromium';
+import sparticuz from '@sparticuz/chromium';
 import middleware from './_common/middleware.js';
+
+// Netlify's bundler wraps the default export once more when it converts the import to require()
+const chromium = sparticuz.default || sparticuz;
 
 const screenshotHandler = async (targetUrl) => {
 
